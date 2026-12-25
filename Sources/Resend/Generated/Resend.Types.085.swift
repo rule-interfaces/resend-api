@@ -1,0 +1,15 @@
+public import JSON
+public import JSON_Macros
+
+extension Resend {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CreateTopicResponseSuccess: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var object: String?
+
+        public init(id: String? = nil, object: String? = nil) {
+            self.id = id
+            self.object = object
+        }
+    }
+}

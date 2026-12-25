@@ -1,0 +1,9 @@
+{
+  "namespace": "Resend",
+  "oneModule": true,
+  "formats": {
+    "Attachment": {"content": "byte"},
+    "InboxDraftAttachmentInput": {"content": "byte"}
+  },
+  "corrections": {"components": {"schemas": {"SendEmailRequest": {"properties": {"headers": {"additionalProperties": {"type": "string"}}}}}}}
+}
