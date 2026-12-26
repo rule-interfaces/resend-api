@@ -4,6 +4,7 @@ public import HTTP
 public import HTTP_Router
 public import IETF_RFC_9110
 import JSON
+public import Resend_Types
 
 extension Resend.Failure {
     @frozen public struct Refusal: Sendable {

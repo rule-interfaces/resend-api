@@ -1,5 +1,6 @@
 public import JSON
 public import JSON_Macros
+public import Resend_Types
 
 extension Resend.Failure {
     @Coded(keys: .snake, nulls: .omitted)
