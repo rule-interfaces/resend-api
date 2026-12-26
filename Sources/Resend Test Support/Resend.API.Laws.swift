@@ -3,7 +3,6 @@ public import HTTP_Router
 public import Resend
 
 extension Resend.API {
-    @frozen
     public enum Laws {}
 }
 
