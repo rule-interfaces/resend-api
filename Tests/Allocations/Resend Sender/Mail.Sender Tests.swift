@@ -13,7 +13,6 @@
             let network = HTTP.Client { _ throws(HTTP.Client.Error) in
                 IETF.RFC.`9110`.Message.Response(status: .init(202), headers: [], content: [])
             }
-            // The sender builds the whole client once: every operation of the description is a closure of it.
             Self.record("Mail.Sender.resend(token:client:)", expected: 319) {
                 Benchmark.consume(Mail.Sender.resend(token: "secret", client: network))
             }

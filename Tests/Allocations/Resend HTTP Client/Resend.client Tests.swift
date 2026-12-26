@@ -14,7 +14,6 @@
                 IETF.RFC.`9110`.Message.Response(status: .init(202), headers: [], content: [])
             }
             let token: Resend.Token = "secret"
-            // The client is a value of closures and texts: the origin and each header build theirs once.
             Self.record("Resend.client(token:over:)", expected: 17) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Resend.client(token: token, over: network))
