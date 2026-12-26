@@ -1,0 +1,19 @@
+public import Coder
+public import IETF_RFC_9562
+public import Resend_Types
+
+extension Resend.Path.Email {
+    public struct Attachment: Sendable {
+        package let contract: ResendContracts.API
+        package let emailId: String
+        package let attachmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+    }
+}
+
+extension Resend.Path.Email {
+    public func attachment(_ attachmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Resend.Path.Email.Attachment { .init(contract: contract, emailId: emailId, attachmentId: attachmentId) }
+}
+
+extension Resend.Path.Email.Attachment {
+    public func get() async throws(Resend.Failure) -> Resend.RetrievedAttachment { try await self.contract.emails.attachments.get(emailId: self.emailId, attachmentId: self.attachmentId) }
+}

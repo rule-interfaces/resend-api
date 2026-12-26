@@ -151,6 +151,768 @@
     "POST /webhooks/{webhook_id}/signing-secret/rotate": "webhook(_:).signingSecret.rotate.create",
     "PUT /inboxes/{inbox_id}/threads/{thread_id}/labels": "inbox(_:).thread(_:).labels.replace"
   },
+  "cases": {
+    "Resend.API.ApiKeys.Request.Create.Permission": {
+      "full_access": "fullAccess",
+      "sending_access": "sendingAccess"
+    },
+    "Resend.API.Automations.Request.Create.Status": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Resend.API.Automations.Request.GetQuery.Status": {
+      "disabled": "disabled",
+      "draining": "draining",
+      "enabled": "enabled"
+    },
+    "Resend.API.Automations.Request.Update.Status": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Resend.API.Broadcasts.Recipients.Request.GetQuery.BounceType": {
+      "permanent": "permanent",
+      "transient": "transient",
+      "undetermined": "undetermined"
+    },
+    "Resend.API.Broadcasts.Recipients.Request.GetQuery.TypeValue": {
+      "bounced": "bounced",
+      "clicked": "clicked",
+      "complained": "complained",
+      "delivered": "delivered",
+      "opened": "opened",
+      "sent": "sent",
+      "suppressed": "suppressed",
+      "unsubscribed": "unsubscribed"
+    },
+    "Resend.API.ContactProperties.Request.Create.FallbackValue": {
+      "boolean": "flag",
+      "number": "number",
+      "string": "text"
+    },
+    "Resend.API.ContactProperties.Request.Create.TypeValue": {
+      "boolean": "boolean",
+      "number": "number",
+      "string": "string"
+    },
+    "Resend.API.ContactProperties.Request.Update.FallbackValue": {
+      "boolean": "flag",
+      "number": "number",
+      "string": "text"
+    },
+    "Resend.API.Contacts.Imports.Request.Create.Values.OnConflict": {
+      "skip": "skip",
+      "upsert": "upsert"
+    },
+    "Resend.API.Contacts.Imports.Request.GetQuery.Status": {
+      "completed": "completed",
+      "failed": "failed",
+      "in_progress": "inProgress",
+      "queued": "queued"
+    },
+    "Resend.API.Contacts.Request.Create.Topics.Subscription": {
+      "opt_in": "optIn",
+      "opt_out": "optOut"
+    },
+    "Resend.API.Contacts.Topics.Request.UpdateBody.Subscription": {
+      "opt_in": "optIn",
+      "opt_out": "optOut"
+    },
+    "Resend.API.Domains.Claim.Request.Create.Region": {
+      "ap-northeast-1": "apNortheastminusOne",
+      "eu-west-1": "euWestminusOne",
+      "sa-east-1": "saEastminusOne",
+      "us-east-1": "usEastminusOne"
+    },
+    "Resend.API.Domains.Request.Create.Region": {
+      "ap-northeast-1": "apNortheastminusOne",
+      "eu-west-1": "euWestminusOne",
+      "sa-east-1": "saEastminusOne",
+      "us-east-1": "usEastminusOne"
+    },
+    "Resend.API.Domains.Request.Create.Tls": {
+      "enforced": "enforced",
+      "opportunistic": "opportunistic"
+    },
+    "Resend.API.Domains.Request.Update.Tls": {
+      "enforced": "enforced",
+      "opportunistic": "opportunistic"
+    },
+    "Resend.API.Emails.Metrics.Request.GetQuery.Dimensions": {
+      "broadcast": "broadcast",
+      "domain": "domain",
+      "email": "email",
+      "period": "period"
+    },
+    "Resend.API.Emails.Metrics.Request.GetQuery.Granularity": {
+      "daily": "daily",
+      "hourly": "hourly",
+      "monthly": "monthly",
+      "weekly": "weekly"
+    },
+    "Resend.API.Emails.Metrics.Request.GetQuery.Metrics": {
+      "bounce_rate": "bounceRate",
+      "bounced": "bounced",
+      "bounced_permanent": "bouncedPermanent",
+      "bounced_transient": "bouncedTransient",
+      "bounced_undetermined": "bouncedUndetermined",
+      "click_rate": "clickRate",
+      "clicked": "clicked",
+      "complained": "complained",
+      "complaint_rate": "complaintRate",
+      "delivered": "delivered",
+      "delivery_delayed": "deliveryDelayed",
+      "delivery_rate": "deliveryRate",
+      "failed": "failed",
+      "open_rate": "openRate",
+      "opened": "opened",
+      "received": "received",
+      "sent": "sent",
+      "suppressed": "suppressed",
+      "unique_clicked": "uniqueClicked",
+      "unique_opened": "uniqueOpened",
+      "unsubscribe_rate": "unsubscribeRate",
+      "unsubscribed": "unsubscribed"
+    },
+    "Resend.API.Emails.Receiving.Request.GetEmailIdQuery.HtmlFormat": {
+      "cid": "cid",
+      "data_uri": "dataUri"
+    },
+    "Resend.API.Emails.Request.Create.Bcc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Emails.Request.Create.Cc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Emails.Request.Create.ReplyTo": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Emails.Request.Create.Template.Variables": {
+      "number": "number",
+      "string": "text"
+    },
+    "Resend.API.Emails.Request.Create.To": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Agent.Request.Update.Actions": {
+      "add_labels": "addLabels",
+      "archive": "archive",
+      "assign_thread": "assignThread",
+      "draft_reply": "draftReply",
+      "forward_thread": "forwardThread",
+      "mark_as_spam": "markAsSpam",
+      "move_to_trash": "moveToTrash"
+    },
+    "Resend.API.Inboxes.Agent.Request.Update.Tone": {
+      "concise_casual": "conciseCasual",
+      "concise_professional": "conciseProfessional",
+      "expanded_casual": "expandedCasual",
+      "expanded_professional": "expandedProfessional"
+    },
+    "Resend.API.Inboxes.Drafts.Request.Create.Bcc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Drafts.Request.Create.Cc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Drafts.Request.Create.To": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Drafts.Request.Update.Bcc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Drafts.Request.Update.Cc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Drafts.Request.Update.To": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Threads.Emails.Request.Forward.Bcc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Threads.Emails.Request.Forward.Cc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Threads.Emails.Request.Forward.To": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Threads.Emails.Request.Reply.Bcc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Threads.Emails.Request.Reply.Cc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.API.Inboxes.Threads.Request.GetInboxIdQuery.Folders": {
+      "archive": "archive",
+      "inbox": "inbox",
+      "sent": "sent",
+      "spam": "spam",
+      "trash": "trash"
+    },
+    "Resend.API.Inboxes.Threads.Request.Update.Folder": {
+      "archive": "archive",
+      "inbox": "inbox",
+      "spam": "spam",
+      "trash": "trash"
+    },
+    "Resend.API.Inboxes.Threads.Search.Request.GetQuery.Folders": {
+      "archive": "archive",
+      "inbox": "inbox",
+      "sent": "sent",
+      "spam": "spam",
+      "trash": "trash"
+    },
+    "Resend.API.Suppressions.Request.GetQuery.Origin": {
+      "bounce": "bounce",
+      "complaint": "complaint",
+      "manual": "manual"
+    },
+    "Resend.API.Topics.Request.Create.DefaultSubscription": {
+      "opt_in": "optIn",
+      "opt_out": "optOut"
+    },
+    "Resend.API.Topics.Request.Create.Visibility": {
+      "private": "private",
+      "public": "public"
+    },
+    "Resend.API.Topics.Request.Update.Visibility": {
+      "private": "private",
+      "public": "public"
+    },
+    "Resend.API.Webhooks.Request.Update.Status": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Resend.Automation.Status": {
+      "disabled": "disabled",
+      "draining": "draining",
+      "enabled": "enabled"
+    },
+    "Resend.AutomationConnection.TypeValue": {
+      "condition_met": "conditionMet",
+      "condition_not_met": "conditionNotMet",
+      "default": "default",
+      "event_received": "eventReceived",
+      "timeout": "timeout"
+    },
+    "Resend.AutomationContactUpdateStep.TypeValue": {
+      "contact_update": "contactUpdate"
+    },
+    "Resend.AutomationContactUpdateStepConfig.FirstName": {
+      "VariableRef": "variableRef",
+      "string": "text"
+    },
+    "Resend.AutomationContactUpdateStepConfig.LastName": {
+      "VariableRef": "variableRef",
+      "string": "text"
+    },
+    "Resend.AutomationContactUpdateStepConfig.Properties": {
+      "VariableRef": "variableRef",
+      "string": "text"
+    },
+    "Resend.AutomationContactUpdateStepConfig.Unsubscribed": {
+      "VariableRef": "variableRef",
+      "boolean": "flag"
+    },
+    "Resend.AutomationGenericStep.TypeValue": {
+      "add_to_segment": "addToSegment",
+      "condition": "condition",
+      "contact_delete": "contactDelete",
+      "delay": "delay",
+      "skip_repeats": "skipRepeats",
+      "topic_update": "topicUpdate",
+      "trigger": "trigger",
+      "wait_for_event": "waitForEvent"
+    },
+    "Resend.AutomationListItem.Status": {
+      "disabled": "disabled",
+      "draining": "draining",
+      "enabled": "enabled"
+    },
+    "Resend.AutomationRun.Status": {
+      "cancelled": "cancelled",
+      "completed": "completed",
+      "failed": "failed",
+      "quota_exceeded": "quotaExceeded",
+      "running": "running",
+      "skipped": "skipped"
+    },
+    "Resend.AutomationRunListItem.Status": {
+      "cancelled": "cancelled",
+      "completed": "completed",
+      "failed": "failed",
+      "quota_exceeded": "quotaExceeded",
+      "running": "running",
+      "skipped": "skipped"
+    },
+    "Resend.AutomationRunStep.TypeValue": {
+      "add_to_segment": "addToSegment",
+      "condition": "condition",
+      "contact_delete": "contactDelete",
+      "contact_update": "contactUpdate",
+      "delay": "delay",
+      "send_email": "sendEmail",
+      "skip_repeats": "skipRepeats",
+      "topic_update": "topicUpdate",
+      "trigger": "trigger",
+      "wait_for_event": "waitForEvent"
+    },
+    "Resend.AutomationSendEmailStep.TypeValue": {
+      "send_email": "sendEmail"
+    },
+    "Resend.AutomationStep": {
+      "AutomationContactUpdateStep": "automationContactUpdateStep",
+      "AutomationGenericStep": "automationGenericStep",
+      "AutomationSendEmailStep": "automationSendEmailStep"
+    },
+    "Resend.AutomationStepResponse.TypeValue": {
+      "add_to_segment": "addToSegment",
+      "condition": "condition",
+      "contact_delete": "contactDelete",
+      "contact_update": "contactUpdate",
+      "delay": "delay",
+      "send_email": "sendEmail",
+      "skip_repeats": "skipRepeats",
+      "topic_update": "topicUpdate",
+      "trigger": "trigger",
+      "wait_for_event": "waitForEvent"
+    },
+    "Resend.ContactImport.Status": {
+      "completed": "completed",
+      "failed": "failed",
+      "in_progress": "inProgress",
+      "queued": "queued"
+    },
+    "Resend.CreateDomainResponse.Status": {
+      "failed": "failed",
+      "not_started": "notStarted",
+      "partially_failed": "partiallyFailed",
+      "partially_verified": "partiallyVerified",
+      "pending": "pending",
+      "verified": "verified"
+    },
+    "Resend.Domain.Status": {
+      "failed": "failed",
+      "not_started": "notStarted",
+      "partially_failed": "partiallyFailed",
+      "partially_verified": "partiallyVerified",
+      "pending": "pending",
+      "verified": "verified"
+    },
+    "Resend.DomainCapabilities.Receiving": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Resend.DomainCapabilities.Sending": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Resend.DomainClaim.BlockedReason": {
+      "grace_period": "gracePeriod",
+      "pending_scheduled_emails": "pendingScheduledEmails",
+      "recent_owner_activity": "recentOwnerActivity"
+    },
+    "Resend.DomainClaim.Region": {
+      "ap-northeast-1": "apNortheastminusOne",
+      "eu-west-1": "euWestminusOne",
+      "sa-east-1": "saEastminusOne",
+      "us-east-1": "usEastminusOne"
+    },
+    "Resend.DomainClaim.Status": {
+      "blocked": "blocked",
+      "canceled": "canceled",
+      "completed": "completed",
+      "expired": "expired",
+      "failed": "failed",
+      "pending": "pending",
+      "superseded": "superseded",
+      "verified": "verified"
+    },
+    "Resend.DomainConnectLink.Purpose": {
+      "mail": "mail",
+      "tracking": "tracking"
+    },
+    "Resend.DomainRecord.Record": {
+      "DKIM": "dkim",
+      "Receiving": "receiving",
+      "SPF": "spf",
+      "Tracking": "tracking",
+      "TrackingCAA": "trackingCaa"
+    },
+    "Resend.DomainRecord.Status": {
+      "failed": "failed",
+      "not_started": "notStarted",
+      "pending": "pending",
+      "temporary_failure": "temporaryFailure",
+      "verified": "verified"
+    },
+    "Resend.DomainRecord.TypeValue": {
+      "CAA": "caa",
+      "CNAME": "cname",
+      "MX": "mx",
+      "TXT": "txt"
+    },
+    "Resend.Email.LastEvent": {
+      "bounced": "bounced",
+      "canceled": "canceled",
+      "clicked": "clicked",
+      "complained": "complained",
+      "delivered": "delivered",
+      "delivery_delayed": "deliveryDelayed",
+      "failed": "failed",
+      "opened": "opened",
+      "queued": "queued",
+      "scheduled": "scheduled",
+      "sent": "sent",
+      "suppressed": "suppressed"
+    },
+    "Resend.GetContactImportResponseSuccess.Status": {
+      "completed": "completed",
+      "failed": "failed",
+      "in_progress": "inProgress",
+      "queued": "queued"
+    },
+    "Resend.GetContactPropertyResponseSuccess.FallbackValue": {
+      "boolean": "flag",
+      "number": "number",
+      "string": "text"
+    },
+    "Resend.GetContactTopicsResponseSuccess.Data.Subscription": {
+      "opt_in": "optIn",
+      "opt_out": "optOut"
+    },
+    "Resend.GetEmailsMetricsResponse.Dimensions": {
+      "broadcast": "broadcast",
+      "domain": "domain",
+      "email": "email",
+      "period": "period"
+    },
+    "Resend.GetEmailsMetricsResponse.Granularity": {
+      "daily": "daily",
+      "hourly": "hourly",
+      "monthly": "monthly",
+      "weekly": "weekly"
+    },
+    "Resend.GetInboxAgentResponseSuccess.Actions": {
+      "add_labels": "addLabels",
+      "archive": "archive",
+      "assign_thread": "assignThread",
+      "draft_reply": "draftReply",
+      "forward_thread": "forwardThread",
+      "mark_as_spam": "markAsSpam",
+      "move_to_trash": "moveToTrash"
+    },
+    "Resend.GetInboxAgentResponseSuccess.Tone": {
+      "concise_casual": "conciseCasual",
+      "concise_professional": "conciseProfessional",
+      "expanded_casual": "expandedCasual",
+      "expanded_professional": "expandedProfessional"
+    },
+    "Resend.GetInboxDraftResponseSuccess.TypeValue": {
+      "reply": "reply",
+      "standalone": "standalone"
+    },
+    "Resend.GetInboxThreadEmailResponseSuccess.Direction": {
+      "inbound": "inbound",
+      "outbound": "outbound"
+    },
+    "Resend.GetInboxThreadResponseSuccess.Folder": {
+      "archive": "archive",
+      "inbox": "inbox",
+      "sent": "sent",
+      "spam": "spam",
+      "trash": "trash"
+    },
+    "Resend.GetReceivedEmailResponse.Attachments.ContentDisposition": {
+      "attachment": "attachment",
+      "inline": "inline"
+    },
+    "Resend.GetReceivedEmailResponse.Authentication.Dkim": {
+      "disabled": "disabled",
+      "fail": "fail",
+      "gray": "gray",
+      "pass": "pass",
+      "processing_failed": "processingFailed",
+      "unknown": "unknown"
+    },
+    "Resend.GetReceivedEmailResponse.Authentication.Dmarc": {
+      "disabled": "disabled",
+      "fail": "fail",
+      "gray": "gray",
+      "pass": "pass",
+      "processing_failed": "processingFailed",
+      "unknown": "unknown"
+    },
+    "Resend.GetReceivedEmailResponse.Authentication.Spf": {
+      "disabled": "disabled",
+      "fail": "fail",
+      "gray": "gray",
+      "pass": "pass",
+      "processing_failed": "processingFailed",
+      "unknown": "unknown"
+    },
+    "Resend.GetReceivedEmailResponse.HtmlFormat": {
+      "cid": "cid",
+      "data_uri": "dataUri"
+    },
+    "Resend.GetSuppressionResponseSuccess.Origin": {
+      "bounce": "bounce",
+      "complaint": "complaint",
+      "manual": "manual"
+    },
+    "Resend.GetTopicResponseSuccess.DefaultSubscription": {
+      "opt_in": "optIn",
+      "opt_out": "optOut"
+    },
+    "Resend.GetTopicResponseSuccess.Visibility": {
+      "private": "private",
+      "public": "public"
+    },
+    "Resend.GetWebhookEventResponse.Status": {
+      "attempting": "attempting",
+      "failed": "failed",
+      "pending": "pending",
+      "success": "success"
+    },
+    "Resend.GetWebhookResponse.Status": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Resend.InboxDraftListItem.TypeValue": {
+      "reply": "reply",
+      "standalone": "standalone"
+    },
+    "Resend.InboxThread.Folder": {
+      "archive": "archive",
+      "inbox": "inbox",
+      "sent": "sent",
+      "spam": "spam",
+      "trash": "trash"
+    },
+    "Resend.InboxThreadEmail.Direction": {
+      "inbound": "inbound",
+      "outbound": "outbound"
+    },
+    "Resend.InboxThreadSearchResult.Folder": {
+      "archive": "archive",
+      "inbox": "inbox",
+      "sent": "sent",
+      "spam": "spam",
+      "trash": "trash"
+    },
+    "Resend.ListAttachmentsResponse.Data.ContentDisposition": {
+      "attachment": "attachment",
+      "inline": "inline"
+    },
+    "Resend.ListBroadcastRecipientsResponseSuccess.Data.BounceType": {
+      "permanent": "permanent",
+      "transient": "transient",
+      "undetermined": "undetermined"
+    },
+    "Resend.ListContactPropertiesResponseSuccess.Data.FallbackValue": {
+      "boolean": "flag",
+      "number": "number",
+      "string": "text"
+    },
+    "Resend.ListDomainsItem.Status": {
+      "failed": "failed",
+      "not_started": "notStarted",
+      "partially_failed": "partiallyFailed",
+      "partially_verified": "partiallyVerified",
+      "pending": "pending",
+      "verified": "verified"
+    },
+    "Resend.ListEmailsItem.LastEvent": {
+      "bounced": "bounced",
+      "canceled": "canceled",
+      "clicked": "clicked",
+      "complained": "complained",
+      "delivered": "delivered",
+      "delivery_delayed": "deliveryDelayed",
+      "failed": "failed",
+      "opened": "opened",
+      "queued": "queued",
+      "scheduled": "scheduled",
+      "sent": "sent",
+      "suppressed": "suppressed"
+    },
+    "Resend.ListReceivedEmailsResponse.Data.Attachments.ContentDisposition": {
+      "attachment": "attachment",
+      "inline": "inline"
+    },
+    "Resend.ListSecurityCheckFindingsResponse.Data": {
+      "SecurityCheckApiKeyFinding": "apiKey",
+      "SecurityCheckOAuthGrantFinding": "oauthGrant",
+      "SecurityCheckSdkVersionFinding": "sdkVersion"
+    },
+    "Resend.ListSecurityCheckFindingsResponse.HasMore": {
+      "false": "false"
+    },
+    "Resend.ListSecurityCheckFindingsResponse.Object": {
+      "list": "list"
+    },
+    "Resend.ListSecurityChecksResponse.HasMore": {
+      "false": "false"
+    },
+    "Resend.ListSecurityChecksResponse.Object": {
+      "list": "list"
+    },
+    "Resend.ListSuppressionsResponseSuccess.Data.Origin": {
+      "bounce": "bounce",
+      "complaint": "complaint",
+      "manual": "manual"
+    },
+    "Resend.ListTopicsResponseSuccess.Data.DefaultSubscription": {
+      "opt_in": "optIn",
+      "opt_out": "optOut"
+    },
+    "Resend.ListTopicsResponseSuccess.Data.Visibility": {
+      "private": "private",
+      "public": "public"
+    },
+    "Resend.ListWebhookEventsResponse.Data.Status": {
+      "attempting": "attempting",
+      "failed": "failed",
+      "pending": "pending",
+      "success": "success"
+    },
+    "Resend.ListWebhooksResponse.Data.Status": {
+      "disabled": "disabled",
+      "enabled": "enabled"
+    },
+    "Resend.Log.Method": {
+      "DELETE": "delete",
+      "GET": "get",
+      "OPTIONS": "options",
+      "PATCH": "patch",
+      "POST": "post",
+      "PUT": "put"
+    },
+    "Resend.LogSummary.Method": {
+      "DELETE": "delete",
+      "GET": "get",
+      "OPTIONS": "options",
+      "PATCH": "patch",
+      "POST": "post",
+      "PUT": "put"
+    },
+    "Resend.RecheckSecurityChecksResponse.Object": {
+      "security_check_recheck": "securityCheckRecheck"
+    },
+    "Resend.RemoveInboxDraftResponseSuccess.Deleted": {
+      "true": "true"
+    },
+    "Resend.RetrievedAttachment.ContentDisposition": {
+      "attachment": "attachment",
+      "inline": "inline"
+    },
+    "Resend.SecurityCheck.Object": {
+      "security_check": "securityCheck"
+    },
+    "Resend.SecurityCheck.Severity": {
+      "high": "high",
+      "low": "low",
+      "medium": "medium"
+    },
+    "Resend.SecurityCheck.Status": {
+      "failed": "failed",
+      "passed": "passed",
+      "unknown": "unknown"
+    },
+    "Resend.SecurityCheckApiKeyFinding.Object": {
+      "api_key": "apiKey"
+    },
+    "Resend.SecurityCheckOAuthGrantFinding.Object": {
+      "oauth_grant": "oauthGrant"
+    },
+    "Resend.SecurityCheckSdkVersionFinding.Object": {
+      "sdk_version": "sdkVersion"
+    },
+    "Resend.SendEmailRequest.Bcc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.SendEmailRequest.Cc": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.SendEmailRequest.ReplyTo": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.SendEmailRequest.Template.Variables": {
+      "number": "number",
+      "string": "text"
+    },
+    "Resend.SendEmailRequest.To": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Resend.StopAutomationResponse.Status": {
+      "disabled": "disabled",
+      "draining": "draining"
+    },
+    "Resend.Template.Status": {
+      "draft": "draft",
+      "published": "published"
+    },
+    "Resend.TemplateListItem.Status": {
+      "draft": "draft",
+      "published": "published"
+    },
+    "Resend.TemplateVariable.TypeValue": {
+      "boolean": "boolean",
+      "list": "list",
+      "number": "number",
+      "object": "object",
+      "string": "string"
+    },
+    "Resend.TemplateVariableInput.FallbackValue": {
+      "any[]": "list",
+      "boolean": "flag",
+      "number": "number",
+      "object": "object",
+      "string": "text"
+    },
+    "Resend.TemplateVariableInput.TypeValue": {
+      "boolean": "boolean",
+      "list": "list",
+      "number": "number",
+      "object": "object",
+      "string": "string"
+    },
+    "Resend.TemplateVariableValue": {
+      "VariableRef": "variableRef",
+      "any[]": "list",
+      "object": "fixedObject",
+      "string": "text"
+    },
+    "Resend.TemplateVariableValue.List": {
+      "object": "object",
+      "string": "text"
+    },
+    "Resend.UpdateInboxThreadResponseSuccess.Folder": {
+      "archive": "archive",
+      "inbox": "inbox",
+      "sent": "sent",
+      "spam": "spam",
+      "trash": "trash"
+    }
+  },
   "nested": [
     "Resend.API.ApiKeys.Request.Create",
     "Resend.API.ApiKeys.Request.Create.Permission",
@@ -159,36 +921,36 @@
     "Resend.API.Audiences.Request.Create",
     "Resend.API.Automations.Request.Create",
     "Resend.API.Automations.Request.Create.Status",
-    "Resend.API.Automations.Request.GetQueryQuery",
-    "Resend.API.Automations.Request.GetQueryQuery.Status",
+    "Resend.API.Automations.Request.GetQuery",
+    "Resend.API.Automations.Request.GetQuery.Status",
     "Resend.API.Automations.Request.Stop",
     "Resend.API.Automations.Request.Update",
     "Resend.API.Automations.Request.Update.Status",
-    "Resend.API.Automations.Runs.Request.GetAutomationIdQueryQuery",
+    "Resend.API.Automations.Runs.Request.GetAutomationIdQuery",
     "Resend.API.Broadcasts.ClickedLinks.Request.GetQuery",
     "Resend.API.Broadcasts.Recipients.Request.GetQuery",
     "Resend.API.Broadcasts.Recipients.Request.GetQuery.BounceType",
     "Resend.API.Broadcasts.Recipients.Request.GetQuery.TypeValue",
     "Resend.API.Broadcasts.Request.Create",
-    "Resend.API.Broadcasts.Request.GetQueryQuery",
+    "Resend.API.Broadcasts.Request.GetQuery",
     "Resend.API.Broadcasts.Request.Send",
     "Resend.API.Broadcasts.Request.Update",
     "Resend.API.ContactProperties.Request.Create",
     "Resend.API.ContactProperties.Request.Create.FallbackValue",
     "Resend.API.ContactProperties.Request.Create.TypeValue",
-    "Resend.API.ContactProperties.Request.GetQueryQuery",
+    "Resend.API.ContactProperties.Request.GetQuery",
     "Resend.API.ContactProperties.Request.Update",
     "Resend.API.ContactProperties.Request.Update.FallbackValue",
     "Resend.API.Contacts.Imports.Request.Create",
     "Resend.API.Contacts.Imports.Request.Create.Values",
     "Resend.API.Contacts.Imports.Request.Create.Values.OnConflict",
-    "Resend.API.Contacts.Imports.Request.GetQueryQuery",
-    "Resend.API.Contacts.Imports.Request.GetQueryQuery.Status",
+    "Resend.API.Contacts.Imports.Request.GetQuery",
+    "Resend.API.Contacts.Imports.Request.GetQuery.Status",
     "Resend.API.Contacts.Request.Create",
     "Resend.API.Contacts.Request.Create.Segments",
     "Resend.API.Contacts.Request.Create.Topics",
     "Resend.API.Contacts.Request.Create.Topics.Subscription",
-    "Resend.API.Contacts.Request.GetQueryQuery",
+    "Resend.API.Contacts.Request.GetQuery",
     "Resend.API.Contacts.Request.Update",
     "Resend.API.Contacts.Segments.Request.GetQuery",
     "Resend.API.Contacts.Topics.Request.GetQuery",
@@ -200,21 +962,21 @@
     "Resend.API.Domains.Request.Create.Region",
     "Resend.API.Domains.Request.Create.Tls",
     "Resend.API.Domains.Request.Forge",
-    "Resend.API.Domains.Request.GetQueryQuery",
+    "Resend.API.Domains.Request.GetQuery",
     "Resend.API.Domains.Request.Update",
     "Resend.API.Domains.Request.Update.Tls",
     "Resend.API.Domains.Request.Verify",
-    "Resend.API.Emails.Attachments.Request.GetEmailIdQueryQuery",
+    "Resend.API.Emails.Attachments.Request.GetEmailIdQuery",
     "Resend.API.Emails.Batch.Request.CreateHeaders",
     "Resend.API.Emails.Batch.Request.CreateHeaders.Values",
     "Resend.API.Emails.Metrics.Request.GetQuery",
     "Resend.API.Emails.Metrics.Request.GetQuery.Dimensions",
     "Resend.API.Emails.Metrics.Request.GetQuery.Granularity",
     "Resend.API.Emails.Metrics.Request.GetQuery.Metrics",
-    "Resend.API.Emails.Receiving.Attachments.Request.GetEmailIdQueryQuery",
+    "Resend.API.Emails.Receiving.Attachments.Request.GetEmailIdQuery",
     "Resend.API.Emails.Receiving.Request.GetEmailIdQuery",
     "Resend.API.Emails.Receiving.Request.GetEmailIdQuery.HtmlFormat",
-    "Resend.API.Emails.Receiving.Request.GetQueryQuery",
+    "Resend.API.Emails.Receiving.Request.GetQuery",
     "Resend.API.Emails.Request.Create",
     "Resend.API.Emails.Request.Create.Bcc",
     "Resend.API.Emails.Request.Create.Cc",
@@ -224,11 +986,11 @@
     "Resend.API.Emails.Request.Create.To",
     "Resend.API.Emails.Request.CreateHeaders",
     "Resend.API.Emails.Request.CreateHeaders.Values",
-    "Resend.API.Emails.Request.GetQueryQuery",
+    "Resend.API.Emails.Request.GetQuery",
     "Resend.API.Emails.Request.Share",
     "Resend.API.Emails.Request.Update",
     "Resend.API.Events.Request.Create",
-    "Resend.API.Events.Request.GetQueryQuery",
+    "Resend.API.Events.Request.GetQuery",
     "Resend.API.Events.Request.Update",
     "Resend.API.Events.Send.Request.Create",
     "Resend.API.Events.Send.Request.CreateHeaders",
@@ -242,7 +1004,7 @@
     "Resend.API.Inboxes.Drafts.Request.Create.To",
     "Resend.API.Inboxes.Drafts.Request.CreateHeaders",
     "Resend.API.Inboxes.Drafts.Request.CreateHeaders.Values",
-    "Resend.API.Inboxes.Drafts.Request.GetInboxIdQueryQuery",
+    "Resend.API.Inboxes.Drafts.Request.GetInboxIdQuery",
     "Resend.API.Inboxes.Drafts.Request.Send",
     "Resend.API.Inboxes.Drafts.Request.SendHeaders",
     "Resend.API.Inboxes.Drafts.Request.SendHeaders.Values",
@@ -253,7 +1015,7 @@
     "Resend.API.Inboxes.Labels.Request.Create",
     "Resend.API.Inboxes.Labels.Request.Update",
     "Resend.API.Inboxes.Request.Create",
-    "Resend.API.Inboxes.Request.GetQueryQuery",
+    "Resend.API.Inboxes.Request.GetQuery",
     "Resend.API.Inboxes.Request.Update",
     "Resend.API.Inboxes.Threads.Emails.Request.Forward",
     "Resend.API.Inboxes.Threads.Emails.Request.Forward.Bcc",
@@ -261,7 +1023,7 @@
     "Resend.API.Inboxes.Threads.Emails.Request.Forward.To",
     "Resend.API.Inboxes.Threads.Emails.Request.ForwardHeaders",
     "Resend.API.Inboxes.Threads.Emails.Request.ForwardHeaders.Values",
-    "Resend.API.Inboxes.Threads.Emails.Request.GetInboxIdThreadIdQueryQuery",
+    "Resend.API.Inboxes.Threads.Emails.Request.GetInboxIdThreadIdQuery",
     "Resend.API.Inboxes.Threads.Emails.Request.Reply",
     "Resend.API.Inboxes.Threads.Emails.Request.Reply.Bcc",
     "Resend.API.Inboxes.Threads.Emails.Request.Reply.Cc",
@@ -269,40 +1031,41 @@
     "Resend.API.Inboxes.Threads.Emails.Request.ReplyHeaders.Values",
     "Resend.API.Inboxes.Threads.Labels.Request.Create",
     "Resend.API.Inboxes.Threads.Labels.Request.Replace",
-    "Resend.API.Inboxes.Threads.Request.GetInboxIdQueryQuery",
-    "Resend.API.Inboxes.Threads.Request.GetInboxIdQueryQuery.Folders",
+    "Resend.API.Inboxes.Threads.Request.GetInboxIdQuery",
+    "Resend.API.Inboxes.Threads.Request.GetInboxIdQuery.Folders",
     "Resend.API.Inboxes.Threads.Request.Update",
     "Resend.API.Inboxes.Threads.Request.Update.Folder",
     "Resend.API.Inboxes.Threads.Search.Request.GetQuery",
     "Resend.API.Inboxes.Threads.Search.Request.GetQuery.Folders",
-    "Resend.API.Logs.Request.GetQueryQuery",
+    "Resend.API.Logs.Request.GetQuery",
     "Resend.API.Oauth.Grants.Request.GetQuery",
     "Resend.API.Segments.Contacts.Request.GetQuery",
     "Resend.API.Segments.Request.Create",
-    "Resend.API.Segments.Request.GetQueryQuery",
+    "Resend.API.Segments.Request.GetQuery",
     "Resend.API.Segments.Request.Update",
     "Resend.API.Suppressions.Batch.Add.Request.Create",
     "Resend.API.Suppressions.Batch.Remove.Request.Create",
     "Resend.API.Suppressions.Request.Create",
-    "Resend.API.Suppressions.Request.GetQueryQuery",
-    "Resend.API.Suppressions.Request.GetQueryQuery.Origin",
+    "Resend.API.Suppressions.Request.GetQuery",
+    "Resend.API.Suppressions.Request.GetQuery.Origin",
     "Resend.API.Templates.Request.Create",
-    "Resend.API.Templates.Request.GetQueryQuery",
+    "Resend.API.Templates.Request.GetQuery",
     "Resend.API.Templates.Request.Update",
     "Resend.API.Topics.Request.Create",
     "Resend.API.Topics.Request.Create.DefaultSubscription",
     "Resend.API.Topics.Request.Create.Visibility",
-    "Resend.API.Topics.Request.GetQueryQuery",
+    "Resend.API.Topics.Request.GetQuery",
     "Resend.API.Topics.Request.Update",
     "Resend.API.Topics.Request.Update.Visibility",
     "Resend.API.Webhooks.Events.Attempts.Request.GetQuery",
-    "Resend.API.Webhooks.Events.Request.GetWebhookIdQueryQuery",
+    "Resend.API.Webhooks.Events.Request.GetWebhookIdQuery",
     "Resend.API.Webhooks.Request.Create",
-    "Resend.API.Webhooks.Request.GetQueryQuery",
+    "Resend.API.Webhooks.Request.GetQuery",
     "Resend.API.Webhooks.Request.Update",
     "Resend.API.Webhooks.Request.Update.Status",
     "Resend.Automation.Status",
     "Resend.AutomationConnection.TypeValue",
+    "Resend.AutomationContactUpdateStep.TypeValue",
     "Resend.AutomationContactUpdateStepConfig.FirstName",
     "Resend.AutomationContactUpdateStepConfig.LastName",
     "Resend.AutomationContactUpdateStepConfig.Properties",
@@ -312,6 +1075,7 @@
     "Resend.AutomationRun.Status",
     "Resend.AutomationRunListItem.Status",
     "Resend.AutomationRunStep.TypeValue",
+    "Resend.AutomationSendEmailStep.TypeValue",
     "Resend.AutomationSendEmailStepConfig.Template",
     "Resend.AutomationStepResponse.TypeValue",
     "Resend.BatchAddSuppressionsResponseSuccess.Data",
@@ -387,6 +1151,10 @@
     "Resend.ListReceivedEmailsResponse.Data.Attachments",
     "Resend.ListReceivedEmailsResponse.Data.Attachments.ContentDisposition",
     "Resend.ListSecurityCheckFindingsResponse.Data",
+    "Resend.ListSecurityCheckFindingsResponse.HasMore",
+    "Resend.ListSecurityCheckFindingsResponse.Object",
+    "Resend.ListSecurityChecksResponse.HasMore",
+    "Resend.ListSecurityChecksResponse.Object",
     "Resend.ListSegmentsResponseSuccess.Data",
     "Resend.ListSuppressionsResponseSuccess.Data",
     "Resend.ListSuppressionsResponseSuccess.Data.Origin",
@@ -401,9 +1169,15 @@
     "Resend.Log.Method",
     "Resend.LogSummary.Method",
     "Resend.OAuthGrant.Client",
+    "Resend.RecheckSecurityChecksResponse.Object",
+    "Resend.RemoveInboxDraftResponseSuccess.Deleted",
     "Resend.RetrievedAttachment.ContentDisposition",
+    "Resend.SecurityCheck.Object",
     "Resend.SecurityCheck.Severity",
     "Resend.SecurityCheck.Status",
+    "Resend.SecurityCheckApiKeyFinding.Object",
+    "Resend.SecurityCheckOAuthGrantFinding.Object",
+    "Resend.SecurityCheckSdkVersionFinding.Object",
     "Resend.SendEmailRequest.Bcc",
     "Resend.SendEmailRequest.Cc",
     "Resend.SendEmailRequest.ReplyTo",
