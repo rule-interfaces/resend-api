@@ -63,6 +63,10 @@
             #expect(message.bcc == .list(["bcc@example.com"]))
             #expect(message.replyTo == .list(["help@example.com"]))
             #expect(message.headers == ["X-Topic": "login"])
+            let request = try Resend.SendEmailRequest(letter)
+            #expect(request.cc == .list(["cc@example.com"]))
+            #expect(request.bcc == .list(["bcc@example.com"]))
+            #expect(request.replyTo == .list(["help@example.com"]))
         }
 
         @Test(.timeLimit(.minutes(1)))
