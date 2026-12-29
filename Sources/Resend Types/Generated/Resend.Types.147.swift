@@ -22,7 +22,7 @@ extension Resend {
 }
 
 extension Resend.ListInboxesResponseSuccess {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var emailAddress: String

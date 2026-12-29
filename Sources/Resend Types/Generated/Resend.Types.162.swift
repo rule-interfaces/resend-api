@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Resend {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SecurityCheckSdkVersionFinding: Hashable, Sendable, JSON.Coded {
         public let object: Resend.SecurityCheckSdkVersionFinding.Object
         public var id: String

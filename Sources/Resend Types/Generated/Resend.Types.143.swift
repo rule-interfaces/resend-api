@@ -7,7 +7,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Resend {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct GetInboxDraftResponseSuccess: Hashable, Sendable, JSON.Coded {
         public var object: String
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>

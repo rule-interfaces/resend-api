@@ -4,5 +4,5 @@
     "Attachment": {"content": "byte"},
     "InboxDraftAttachmentInput": {"content": "byte"}
   },
-  "corrections": {"components": {"schemas": {"SendEmailRequest": {"properties": {"headers": {"additionalProperties": {"type": "string"}}}}}}}
+  "corrections": {"components": {"schemas": {"SendEmailRequest": {"properties": {"headers": {"additionalProperties": {"type": "string"}}, "template": {"type": "object"}}}}}}
 }

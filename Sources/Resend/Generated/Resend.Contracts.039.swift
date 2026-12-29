@@ -105,7 +105,7 @@ extension ResendContracts.API.Events.Request {
 }
 
 extension ResendContracts.API.Events.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var schema: JSON?
 

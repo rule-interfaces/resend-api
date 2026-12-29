@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Resend {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct GetInboxAgentResponseSuccess: Hashable, Sendable, JSON.Coded {
         public var object: String
         public var actions: [Resend.GetInboxAgentResponseSuccess.Actions]

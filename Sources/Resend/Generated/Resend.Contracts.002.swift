@@ -3,6 +3,7 @@ public import Form
 import Form_IETF_RFC_4122
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -29,6 +30,7 @@ extension ResendContracts.API.Emails.Attachments.GetEmailIdQuery: HTTP.Operation
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("emails/receiving/{}")
         "emails"
         \.emailId
         "attachments"
@@ -40,6 +42,7 @@ extension ResendContracts.API.Emails.Attachments.GetEmailIdAttachmentId: HTTP.Op
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("emails/receiving/{}/attachments")
         "emails"
         \.emailId
         "attachments"

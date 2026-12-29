@@ -11,8 +11,10 @@ extension Resend.Path {
 }
 
 extension Resend.Path.Audiences {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(Resend.Failure) -> Resend.ListAudiencesResponseSuccess { try await self.contract.audiences.get() }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(name: String) async throws(Resend.Failure) -> Resend.CreateAudienceResponseSuccess {
         try await self.contract.audiences.create(ResendContracts.API.Audiences.Request.Create(name: name))
     }

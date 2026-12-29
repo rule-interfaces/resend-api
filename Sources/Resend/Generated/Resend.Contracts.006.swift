@@ -55,6 +55,7 @@ extension ResendContracts.API.Emails.GetEmailId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("emails/metrics", "emails/receiving")
         "emails"
         \.emailId
     }
