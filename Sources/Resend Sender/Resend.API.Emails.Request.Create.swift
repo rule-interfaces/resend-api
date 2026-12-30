@@ -5,7 +5,7 @@
 
     extension Resend.API.Emails.Request.Create {
         public init(_ letter: Email::Email) throws(Mail.Undelivered) {
-            let fields = try Resend.Letter(letter)
+            let fields = try Mail.Fields(letter)
             self.init(
                 from: fields.from,
                 to: .list(fields.to),
