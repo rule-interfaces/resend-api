@@ -6,7 +6,7 @@ Class: composition.
 
 Independent of Resend (Plus Five Five, Inc.): not affiliated with or endorsed by it. The contracts and types are generated from Resend's own OpenAPI description ([resend/resend-openapi](https://github.com/resend/resend-openapi), MIT), pinned at `Tests/Fixtures/openapi.json` as of commit fa5aa804 (version 1.5.1).
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 The API description in `Tests/Fixtures/openapi.json` keeps its own licence, MIT (`Tests/Fixtures/LICENSE-MIT`, with `Tests/Fixtures/NOTICE.md`). Our AGPL and commercial licence cover only what we add.
 
