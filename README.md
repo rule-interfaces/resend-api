@@ -4,7 +4,7 @@ Use this package when a program calls Resend's API or sends its mail through Res
 
 Class: composition.
 
-Independent of Resend (Plus Five Five, Inc.): not affiliated with or endorsed by it. The contracts and types are generated from Resend's own OpenAPI description ([resend/resend-openapi](https://github.com/resend/resend-openapi), MIT), pinned at `Tests/Fixtures/openapi.json` as of commit fa5aa804 (version 1.5.1).
+Independent of Resend (Plus Five Five, Inc.): not affiliated with or endorsed by it. The contracts and types are generated from Resend's own OpenAPI description ([resend/resend-openapi](https://github.com/resend/resend-openapi), MIT), copied to `Tests/Fixtures/openapi.json` by the weekly update.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 

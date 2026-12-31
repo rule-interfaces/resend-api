@@ -1,8 +1,9 @@
 # Notice
 
 `openapi.json` in this folder is the API description of Resend's API, copied unchanged from
-https://github.com/resend/resend-openapi at commit `fa5aa804` (committed 22 December 2026), where it is named `resend.json`.
-It was copied on 25 December 2026. It is licensed under the MIT Licence,
-the text of which is in `LICENSE-MIT`, unchanged from that commit.
+https://github.com/resend/resend-openapi, where it is named `resend.json` on `main`. The weekly update
+(`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says
+when its copy was made. It is licensed under the MIT Licence, the text of which is in `LICENSE-MIT`, unchanged from
+that repository; the update stops when that text changes.
 
-The file was not changed by us; only its name differs from the upstream one.
+The file is not changed by us; only its name differs from the upstream one.
