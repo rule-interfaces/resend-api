@@ -4,7 +4,7 @@ public import Resend_Types
 
 extension Resend.Failure {
     @Coded(keys: .snake, nulls: .omitted)
-    @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Explanation: JSON.Coded, Hashable {
         public var name: String?
         public var message: String?
 

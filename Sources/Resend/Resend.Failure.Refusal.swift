@@ -7,7 +7,7 @@ import JSON
 public import Resend_Types
 
 extension Resend.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }
