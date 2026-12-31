@@ -13,7 +13,7 @@ struct `Resend.API.Call Tests` {
 
         let sent = Interface::Interface.Recording<Resend.API.Emails.Request.Create>()
         let resend = Resend.API.holding(sent)
-        _ = try await Resend.Path(resend).emails.create(.init(), message)
+        _ = try await Resend.Path(resend).emails.create(from: "sender@example.com", to: .list(["person@example.com"]), subject: "One", text: "Hello.")
         #expect(sent.calls == [message])
     }
 }

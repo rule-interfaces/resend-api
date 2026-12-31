@@ -19,7 +19,7 @@ extension Resend.Path.Contacts.Item {
         firstName: String? = nil,
         lastName: String? = nil,
         unsubscribed: Bool? = nil,
-        properties: [String: String]? = nil
+        properties: [String: ResendContracts.API.Contacts.Request.Update.Properties?]? = nil
     ) async throws(Resend.Failure) -> Resend.UpdateContactResponseSuccess {
         try await self.contract.contacts.update(
             id: self.id,

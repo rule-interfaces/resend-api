@@ -102,7 +102,7 @@ extension ResendContracts.API.Contacts.Request {
         public var firstName: String?
         public var lastName: String?
         public var unsubscribed: Bool?
-        public var properties: [String: String]?
+        public var properties: [String: ResendContracts.API.Contacts.Request.Create.Properties?]?
         public var segments: [ResendContracts.API.Contacts.Request.Create.Segments]?
         public var topics: [ResendContracts.API.Contacts.Request.Create.Topics]?
         public var audienceId: String?
@@ -112,7 +112,7 @@ extension ResendContracts.API.Contacts.Request {
             firstName: String? = nil,
             lastName: String? = nil,
             unsubscribed: Bool? = nil,
-            properties: [String: String]? = nil,
+            properties: [String: ResendContracts.API.Contacts.Request.Create.Properties?]? = nil,
             segments: [ResendContracts.API.Contacts.Request.Create.Segments]? = nil,
             topics: [ResendContracts.API.Contacts.Request.Create.Topics]? = nil,
             audienceId: String? = nil
@@ -136,15 +136,40 @@ extension ResendContracts.API.Contacts.Request {
         public var firstName: String?
         public var lastName: String?
         public var unsubscribed: Bool?
-        public var properties: [String: String]?
+        public var properties: [String: ResendContracts.API.Contacts.Request.Update.Properties?]?
 
-        public init(email: String? = nil, firstName: String? = nil, lastName: String? = nil, unsubscribed: Bool? = nil, properties: [String: String]? = nil) {
+        public init(
+            email: String? = nil,
+            firstName: String? = nil,
+            lastName: String? = nil,
+            unsubscribed: Bool? = nil,
+            properties: [String: ResendContracts.API.Contacts.Request.Update.Properties?]? = nil
+        ) {
             self.email = email
             self.firstName = firstName
             self.lastName = lastName
             self.unsubscribed = unsubscribed
             self.properties = properties
         }
+    }
+}
+
+extension ResendContracts.API.Contacts.Request.Create.Properties {
+    public static var coder: Resend.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
@@ -178,6 +203,14 @@ extension ResendContracts.API.Contacts.Request.Create.Topics {
 }
 
 extension ResendContracts.API.Contacts.Request.Create {
+    public enum Properties: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
+    }
+}
+
+extension ResendContracts.API.Contacts.Request.Create {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Segments: Hashable, Sendable, JSON.Coded {
         public var id: String?
@@ -198,5 +231,35 @@ extension ResendContracts.API.Contacts.Request.Create {
             self.id = id
             self.subscription = subscription
         }
+    }
+}
+
+extension ResendContracts.API.Contacts.Request.Update.Properties {
+    public static var coder: Resend.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension ResendContracts.API.Contacts.Request.Update {
+    public enum Properties: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        indirect case flag(Bool)
+        case other(JSON)
     }
 }

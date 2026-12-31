@@ -1,5 +1,7 @@
+public import Coder
 public import HTTP
 public import HTTP_Router_Reply
+public import IETF_RFC_9562
 public import Resend_Types
 
 extension Resend.Path.Inbox {
@@ -19,16 +21,60 @@ extension Resend.Path.Inbox.Drafts {
     }
 
     public func create(
-        _ headers: ResendContracts.API.Inboxes.Drafts.Request.CreateHeaders,
-        _ request: ResendContracts.API.Inboxes.Drafts.Request.Create
+        to: ResendContracts.API.Inboxes.Drafts.Request.Create.To? = nil,
+        cc: ResendContracts.API.Inboxes.Drafts.Request.Create.Cc? = nil,
+        bcc: ResendContracts.API.Inboxes.Drafts.Request.Create.Bcc? = nil,
+        subject: String? = nil,
+        html: String? = nil,
+        text: String? = nil,
+        attachments: [Resend.InboxDraftAttachmentInput]? = nil,
+        threadId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        replyToEmailId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Resend.Failure) -> Resend.CreateInboxDraftResponseSuccess {
-        try await self.contract.inboxes.drafts.create(inboxId: self.inboxId, headers, request).body
+        try await self.contract.inboxes.drafts.create(
+            inboxId: self.inboxId,
+            ResendContracts.API.Inboxes.Drafts.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            ResendContracts.API.Inboxes.Drafts.Request.Create(
+                to: to,
+                cc: cc,
+                bcc: bcc,
+                subject: subject,
+                html: html,
+                text: text,
+                attachments: attachments,
+                threadId: threadId,
+                replyToEmailId: replyToEmailId
+            )
+        ).body
     }
 
     public func createReply(
-        _ headers: ResendContracts.API.Inboxes.Drafts.Request.CreateHeaders,
-        _ request: ResendContracts.API.Inboxes.Drafts.Request.Create
+        to: ResendContracts.API.Inboxes.Drafts.Request.Create.To? = nil,
+        cc: ResendContracts.API.Inboxes.Drafts.Request.Create.Cc? = nil,
+        bcc: ResendContracts.API.Inboxes.Drafts.Request.Create.Bcc? = nil,
+        subject: String? = nil,
+        html: String? = nil,
+        text: String? = nil,
+        attachments: [Resend.InboxDraftAttachmentInput]? = nil,
+        threadId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        replyToEmailId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Resend.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Resend.CreateInboxDraftResponseSuccess> {
-        try await self.contract.inboxes.drafts.create(inboxId: self.inboxId, headers, request)
+        try await self.contract.inboxes.drafts.create(
+            inboxId: self.inboxId,
+            ResendContracts.API.Inboxes.Drafts.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            ResendContracts.API.Inboxes.Drafts.Request.Create(
+                to: to,
+                cc: cc,
+                bcc: bcc,
+                subject: subject,
+                html: html,
+                text: text,
+                attachments: attachments,
+                threadId: threadId,
+                replyToEmailId: replyToEmailId
+            )
+        )
     }
 }

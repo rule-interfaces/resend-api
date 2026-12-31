@@ -20,7 +20,7 @@ extension Resend.Path.Contacts {
         firstName: String? = nil,
         lastName: String? = nil,
         unsubscribed: Bool? = nil,
-        properties: [String: String]? = nil,
+        properties: [String: ResendContracts.API.Contacts.Request.Create.Properties?]? = nil,
         segments: [ResendContracts.API.Contacts.Request.Create.Segments]? = nil,
         topics: [ResendContracts.API.Contacts.Request.Create.Topics]? = nil,
         audienceId: String? = nil

@@ -21,16 +21,42 @@ extension Resend.Path.Inbox.Thread.Email {
     }
 
     public func reply(
-        _ headers: ResendContracts.API.Inboxes.Threads.Emails.Request.ReplyHeaders,
-        _ request: ResendContracts.API.Inboxes.Threads.Emails.Request.Reply
+        cc: ResendContracts.API.Inboxes.Threads.Emails.Request.Reply.Cc? = nil,
+        bcc: ResendContracts.API.Inboxes.Threads.Emails.Request.Reply.Bcc? = nil,
+        html: String? = nil,
+        text: String? = nil,
+        subject: String? = nil,
+        replyAll: Bool? = nil,
+        attachments: [Resend.Attachment]? = nil,
+        headers: [String: String]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Resend.Failure) -> Resend.ReplyInboxThreadEmailResponseSuccess {
-        try await self.contract.inboxes.threads.emails.reply(inboxId: self.inboxId, threadId: self.threadId, emailId: self.emailId, headers, request)
+        try await self.contract.inboxes.threads.emails.reply(
+            inboxId: self.inboxId,
+            threadId: self.threadId,
+            emailId: self.emailId,
+            ResendContracts.API.Inboxes.Threads.Emails.Request.ReplyHeaders(idempotencyKey: idempotencyKey),
+            ResendContracts.API.Inboxes.Threads.Emails.Request.Reply(cc: cc, bcc: bcc, html: html, text: text, subject: subject, replyAll: replyAll, attachments: attachments, headers: headers)
+        )
     }
 
     public func forward(
-        _ headers: ResendContracts.API.Inboxes.Threads.Emails.Request.ForwardHeaders,
-        _ request: ResendContracts.API.Inboxes.Threads.Emails.Request.Forward
+        to: ResendContracts.API.Inboxes.Threads.Emails.Request.Forward.To,
+        cc: ResendContracts.API.Inboxes.Threads.Emails.Request.Forward.Cc? = nil,
+        bcc: ResendContracts.API.Inboxes.Threads.Emails.Request.Forward.Bcc? = nil,
+        html: String? = nil,
+        text: String? = nil,
+        subject: String? = nil,
+        attachments: [Resend.Attachment]? = nil,
+        headers: [String: String]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Resend.Failure) -> Resend.ForwardInboxThreadEmailResponseSuccess {
-        try await self.contract.inboxes.threads.emails.forward(inboxId: self.inboxId, threadId: self.threadId, emailId: self.emailId, headers, request)
+        try await self.contract.inboxes.threads.emails.forward(
+            inboxId: self.inboxId,
+            threadId: self.threadId,
+            emailId: self.emailId,
+            ResendContracts.API.Inboxes.Threads.Emails.Request.ForwardHeaders(idempotencyKey: idempotencyKey),
+            ResendContracts.API.Inboxes.Threads.Emails.Request.Forward(to: to, cc: cc, bcc: bcc, html: html, text: text, subject: subject, attachments: attachments, headers: headers)
+        )
     }
 }

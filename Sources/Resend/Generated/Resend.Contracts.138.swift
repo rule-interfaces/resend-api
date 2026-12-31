@@ -35,10 +35,12 @@ extension Resend.Path.Inbox.Draft {
 
     public func delete() async throws(Resend.Failure) -> Resend.RemoveInboxDraftResponseSuccess { try await self.contract.inboxes.drafts.delete(inboxId: self.inboxId, draftId: self.draftId) }
 
-    public func send(
-        _ headers: ResendContracts.API.Inboxes.Drafts.Request.SendHeaders,
-        _ request: ResendContracts.API.Inboxes.Drafts.Request.Send
-    ) async throws(Resend.Failure) -> Resend.SendInboxDraftResponseSuccess {
-        try await self.contract.inboxes.drafts.send(inboxId: self.inboxId, draftId: self.draftId, headers, request)
+    public func send(headers: [String: String]? = nil, idempotencyKey: String? = nil) async throws(Resend.Failure) -> Resend.SendInboxDraftResponseSuccess {
+        try await self.contract.inboxes.drafts.send(
+            inboxId: self.inboxId,
+            draftId: self.draftId,
+            ResendContracts.API.Inboxes.Drafts.Request.SendHeaders(idempotencyKey: idempotencyKey),
+            ResendContracts.API.Inboxes.Drafts.Request.Send(headers: headers)
+        )
     }
 }

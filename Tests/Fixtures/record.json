@@ -209,9 +209,18 @@
       "in_progress": "inProgress",
       "queued": "queued"
     },
+    "Resend.API.Contacts.Request.Create.Properties": {
+      "number": "number",
+      "string": "text"
+    },
     "Resend.API.Contacts.Request.Create.Topics.Subscription": {
       "opt_in": "optIn",
       "opt_out": "optOut"
+    },
+    "Resend.API.Contacts.Request.Update.Properties": {
+      "boolean": "flag",
+      "number": "number",
+      "string": "text"
     },
     "Resend.API.Contacts.Topics.Request.UpdateBody.Subscription": {
       "opt_in": "optIn",
@@ -422,6 +431,8 @@
     },
     "Resend.AutomationContactUpdateStepConfig.Properties": {
       "VariableRef": "variableRef",
+      "boolean": "flag",
+      "number": "number",
       "string": "text"
     },
     "Resend.AutomationContactUpdateStepConfig.Unsubscribed": {
@@ -898,11 +909,25 @@
     "Resend.TemplateVariableValue": {
       "VariableRef": "variableRef",
       "any[]": "list",
+      "boolean": "flag",
+      "number": "number",
       "object": "fixedObject",
       "string": "text"
     },
+    "Resend.TemplateVariableValue.FixedObject": {
+      "boolean": "flag",
+      "number": "number",
+      "string": "text"
+    },
     "Resend.TemplateVariableValue.List": {
+      "boolean": "flag",
+      "number": "number",
       "object": "object",
+      "string": "text"
+    },
+    "Resend.TemplateVariableValue.List.Object": {
+      "boolean": "flag",
+      "number": "number",
       "string": "text"
     },
     "Resend.UpdateInboxThreadResponseSuccess.Folder": {
@@ -947,11 +972,13 @@
     "Resend.API.Contacts.Imports.Request.GetQuery",
     "Resend.API.Contacts.Imports.Request.GetQuery.Status",
     "Resend.API.Contacts.Request.Create",
+    "Resend.API.Contacts.Request.Create.Properties",
     "Resend.API.Contacts.Request.Create.Segments",
     "Resend.API.Contacts.Request.Create.Topics",
     "Resend.API.Contacts.Request.Create.Topics.Subscription",
     "Resend.API.Contacts.Request.GetQuery",
     "Resend.API.Contacts.Request.Update",
+    "Resend.API.Contacts.Request.Update.Properties",
     "Resend.API.Contacts.Segments.Request.GetQuery",
     "Resend.API.Contacts.Topics.Request.GetQuery",
     "Resend.API.Contacts.Topics.Request.UpdateBody",
@@ -1190,7 +1217,9 @@
     "Resend.TemplateVariable.TypeValue",
     "Resend.TemplateVariableInput.FallbackValue",
     "Resend.TemplateVariableInput.TypeValue",
+    "Resend.TemplateVariableValue.FixedObject",
     "Resend.TemplateVariableValue.List",
+    "Resend.TemplateVariableValue.List.Object",
     "Resend.UpdateInboxThreadResponseSuccess.Folder"
   ],
   "operations": {

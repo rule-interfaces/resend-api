@@ -128,7 +128,7 @@ extension ResendContracts.API.Inboxes.Threads.Emails.Request {
 }
 
 extension ResendContracts.API.Inboxes.Threads.Emails.Request {
-    public struct ReplyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplyHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {
@@ -172,7 +172,7 @@ extension ResendContracts.API.Inboxes.Threads.Emails.Request {
 }
 
 extension ResendContracts.API.Inboxes.Threads.Emails.Request {
-    public struct ForwardHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ForwardHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

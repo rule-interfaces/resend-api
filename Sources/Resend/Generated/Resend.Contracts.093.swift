@@ -1,3 +1,7 @@
+public import Coder
+public import Email
+public import IETF_RFC_9562
+public import JSON
 public import Resend_Types
 
 extension Resend.Path.Events {
@@ -12,9 +16,15 @@ extension Resend.Path.Events {
 
 extension Resend.Path.Events.Send {
     public func create(
-        _ headers: ResendContracts.API.Events.Send.Request.CreateHeaders,
-        _ request: ResendContracts.API.Events.Send.Request.Create
+        event: String,
+        contactId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        email: Coder::Coder.Text<Email::Email.Address>? = nil,
+        payload: JSON? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Resend.Failure) -> Resend.SendEventResponse {
-        try await self.contract.events.send.create(headers, request)
+        try await self.contract.events.send.create(
+            ResendContracts.API.Events.Send.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            ResendContracts.API.Events.Send.Request.Create(event: event, contactId: contactId, email: email, payload: payload)
+        )
     }
 }

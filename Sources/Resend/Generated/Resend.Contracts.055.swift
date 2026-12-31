@@ -15,7 +15,41 @@ extension Resend.Path.Emails {
         try await self.contract.emails.get(ResendContracts.API.Emails.Request.GetQuery(limit: limit, after: after, before: before))
     }
 
-    public func create(_ headers: ResendContracts.API.Emails.Request.CreateHeaders, _ request: ResendContracts.API.Emails.Request.Create) async throws(Resend.Failure) -> Resend.SendEmailResponse {
-        try await self.contract.emails.create(headers, request)
+    public func create(
+        from: String,
+        to: ResendContracts.API.Emails.Request.Create.To,
+        subject: String,
+        bcc: ResendContracts.API.Emails.Request.Create.Bcc? = nil,
+        cc: ResendContracts.API.Emails.Request.Create.Cc? = nil,
+        replyTo: ResendContracts.API.Emails.Request.Create.ReplyTo? = nil,
+        html: String? = nil,
+        text: String? = nil,
+        template: ResendContracts.API.Emails.Request.Create.Template? = nil,
+        headers: [String: String]? = nil,
+        scheduledAt: String? = nil,
+        attachments: [Resend.Attachment]? = nil,
+        tags: [Resend.Tag]? = nil,
+        topicId: String? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(Resend.Failure) -> Resend.SendEmailResponse {
+        try await self.contract.emails.create(
+            ResendContracts.API.Emails.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            ResendContracts.API.Emails.Request.Create(
+                from: from,
+                to: to,
+                subject: subject,
+                bcc: bcc,
+                cc: cc,
+                replyTo: replyTo,
+                html: html,
+                text: text,
+                template: template,
+                headers: headers,
+                scheduledAt: scheduledAt,
+                attachments: attachments,
+                tags: tags,
+                topicId: topicId
+            )
+        )
     }
 }
