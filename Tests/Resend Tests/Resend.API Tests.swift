@@ -8,6 +8,7 @@ import Interface_Test_Support
 import JSON
 import Resend
 import Resend_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension Resend.API {
@@ -91,7 +92,7 @@ extension Resend.API.Test.Unit {
     }
 
     @Test(
-        .timeLimit(.minutes(1)),
+        .hang,
         arguments: [
             (
                 429, #"{"name":"rate_limit_exceeded","statusCode":429,"message":"Too many rechecks. You can recheck 10 times an hour and 50 times a day."}"#,
@@ -124,7 +125,7 @@ extension Resend.API.Test.Unit {
 extension Resend.API.Test.Integration {
     static let message = Resend.API.Test.Unit.message
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the root built over the served fake keeps each message it was sent`() async throws {
         let sent = Interface::Interface.Recording<Resend.API.Emails.Request.Create>()
         let resend = Resend.API(sending: Resend.API.served(.holding(sent)))
@@ -134,7 +135,7 @@ extension Resend.API.Test.Integration {
         #expect(sent.calls == [Self.message])
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a message sent through the answer ends as the implementation called directly`() async {
         let resend = Resend.API.holding(Interface::Interface.Recording())
 
@@ -158,7 +159,7 @@ extension Resend.API.Test.Integration {
     }
 
     extension Resend.Token.Test.Integration {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a send goes to Resend with its method, path, headers and body`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])

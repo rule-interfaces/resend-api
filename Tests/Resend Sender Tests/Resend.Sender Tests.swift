@@ -8,6 +8,7 @@
     import Mail
     import Resend_Sender
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite
@@ -34,7 +35,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a text letter is posted as JSON to Resend with the token`() async throws {
             let seen = Seen()
             try await Mail.Sender.resend(token: "secret", client: Self.replying(200, #"{"id":"a"}"#, into: seen)).send(Self.letter())
@@ -69,7 +70,7 @@
             #expect(request.replyTo == .list(["help@example.com"]))
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a refusal keeps Resend's reason without the recipient's address`() async throws {
             let client = Self.replying(403, #"{"statusCode":403,"name":"validation_error","message":"You cannot send to person@example.com yet."}"#)
             await #expect(throws: Mail.Undelivered.refused(reason: "Resend answered 403: You cannot send to yet.")) {
@@ -77,7 +78,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a rate limit leaves the letter unavailable`() async throws {
             let client = Self.replying(429, #"{"name":"rate_limit_exceeded","message":"Too many requests."}"#)
             await #expect(throws: Mail.Undelivered.unavailable) {
@@ -85,7 +86,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a token no header can carry leaves every letter unavailable`() async throws {
             let sender = Mail.Sender.resend(token: "two\nlines", client: Self.replying(200, "{}"))
             await #expect(throws: Mail.Undelivered.unavailable) { try await sender.send(Self.letter()) }
@@ -96,7 +97,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a batch is one call and answers one result per letter`() async throws {
             let seen = Seen()
             let client = Self.replying(200, #"{"data":[{"id":"a"}]}"#, into: seen)

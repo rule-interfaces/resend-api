@@ -1,11 +1,12 @@
 import Interface_Test_Support
 import Resend
 import Resend_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
 struct `Resend.API.Call Tests` {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a call type is named and called through the public import`() async throws {
         let message = Resend.API.Emails.Request.Create(from: "sender@example.com", to: .list(["person@example.com"]), subject: "One", text: "Hello.")
         let call: Resend.API.Call = .emails(.create(.init(), message))
