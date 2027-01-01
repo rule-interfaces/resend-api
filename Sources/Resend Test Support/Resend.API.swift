@@ -40,8 +40,7 @@ extension Resend.API {
     }
 
     private static func accepted<Value: JSON.Coded>(_ value: Value) throws(JSON.Error) -> HTTP.Router.Response {
-        var text: [UInt8] = []
-        try Value.coder.serialize(value, into: &text)
-        return HTTP.Router.Response(status: .ok, headers: [], content: text.map(Byte.init(bitPattern:)))
+        let text: [Byte] = try Value.coder.serialize(value)
+        return HTTP.Router.Response(status: .ok, headers: [], content: text)
     }
 }

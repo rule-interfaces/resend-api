@@ -32,8 +32,7 @@ extension Resend.API.Test.Unit {
     }
 
     static func written<Value: JSON.Coded>(_ value: Value) throws -> String {
-        var bytes: [UInt8] = []
-        try Value.coder.serialize(value, into: &bytes)
+        let bytes: [Byte] = try Value.coder.serialize(value)
         return String(decoding: bytes, as: UTF8.self)
     }
 
