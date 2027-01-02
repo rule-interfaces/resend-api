@@ -27,7 +27,7 @@ extension Resend.API.Test.Unit {
 
     // TRACKING: rule-codes/toolchain-issues#138, a temporary's borrowed span stops the 6.4.4 compiler.
     static func read<Value: JSON.Coded>(_ type: Value.Type, _ text: String) throws -> Value {
-        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: text)
         return try Value.coder.parse(bytes.span)
     }
 
@@ -44,14 +44,14 @@ extension Resend.API.Test.Unit {
         #expect(request.target.reference == "/emails")
         #expect(try Resend.API.Laws.reads(.emails(.create(.init(idempotencyKey: "key-1"), Self.message))))
         #expect(
-            Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request.content ?? [], as: UTF8.self)
                 == #"{"from":"sender@example.com","to":["person@example.com"],"subject":"Code: 1234","text":"Hello."}"#
         )
     }
 
     @Test
     func `an attachment's content is written as Base64 text`() throws {
-        let attachment = Resend.Attachment(content: .init(bytes: "fo".utf8.map(Byte.init(bitPattern:))), filename: "note.txt")
+        let attachment = Resend.Attachment(content: .init(bytes: [Byte](utf8: "fo")), filename: "note.txt")
 
         #expect(try Self.written(attachment) == #"{"content":"Zm8=","filename":"note.txt"}"#)
         #expect(try Self.read(Resend.Attachment.self, #"{"content":"Zm8=","filename":"note.txt"}"#) == attachment)
@@ -112,7 +112,7 @@ extension Resend.API.Test.Unit {
     )
     func `each of the description's example errors gives its message as the reason`(status: Int, body: String, reason: String) async {
         let resend = Resend.API(sending: { _ in
-            HTTP.Router.Response(status: .init(status), headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+            HTTP.Router.Response(status: .init(status), headers: [], content: [Byte](utf8: body))
         })
 
         await #expect(throws: Resend.Failure.refused(.init(status), reason: reason)) {
@@ -181,7 +181,7 @@ extension Resend.API.Test.Integration {
             #expect(request.headers[.init(unchecked: "user-agent")].first?.text == "resend-api")
             #expect(request.headers[.init(unchecked: "accept")].first?.text == "application/json")
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"from":"sender@example.com","to":["person@example.com"],"subject":"Code: 1234","text":"Hello."}"#
             )
             #expect(sent.calls == [Resend.API.Test.Unit.message])

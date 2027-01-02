@@ -31,7 +31,7 @@
         static func replying(_ code: Int, _ json: String, into seen: Seen = Seen()) -> HTTP.Client {
             HTTP.Client { request throws(HTTP.Client.Error) in
                 seen.requests.withLock { $0.append(request) }
-                return IETF.RFC.`9110`.Message.Response(status: .init(code), headers: [], content: Array(json.utf8.map(Byte.init(bitPattern:))))
+                return IETF.RFC.`9110`.Message.Response(status: .init(code), headers: [], content: [Byte](utf8: json))
             }
         }
 
@@ -42,7 +42,7 @@
             let request = try #require(seen.requests.withLock { $0.first })
             #expect(request.method == .post)
             #expect(request.headers.contains { $0.name.description.lowercased() == "authorization" && $0.value.description == "Bearer secret" })
-            let body = String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            let body = String(decoding: request.content ?? [], as: UTF8.self)
             #expect(body == #"{"from":"sender@example.com","to":["person@example.com"],"subject":"Code: 1234","text":"Hello."}"#)
         }
 

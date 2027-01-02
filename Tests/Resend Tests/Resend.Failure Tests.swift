@@ -22,7 +22,7 @@ extension `Resend.Failure Tests` {
     func `an answer that cannot be read is unreadable`() async {
         let resend = Resend.Path(
             Resend.API(sending: { _ in
-                HTTP.Router.Response(status: .ok, headers: [], content: "not JSON".utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "not JSON"))
             })
         )
 
